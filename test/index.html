@@ -1152,7 +1152,7 @@ function nameArt(it,L,v,style,kid){
   const len=plain(t).length||1, fs=Math.min(62,176/(len*.62));
   const fit=len>6?` textLength="184" lengthAdjust="spacingAndGlyphs"`:'';
   const area=L?[[16,16],[184,16],[16,184],[184,184],[30,120],[170,120],[100,108],[60,160],[140,160]]:[[18,18],[182,18],[20,182],[180,182]];
-  const svg=deco(null,area.length,area).replace(/fill="\{\w+\}"/g,'fill="#fff"')+outlineText(t,100,54+fs*.36,fs,fit)+figure(it,52,96,96,style,v);
+  const svg=`<g stroke="#222" stroke-width="1.8" stroke-linejoin="round">${deco(null,area.length,area).replace(/fill="\{\w+\}"/g,'fill="#fff"')}</g>`+outlineText(t,100,54+fs*.36,fs,fit)+figure(it,52,96,96,style,v);
   return {vb:'0 0 200 200',svg,inst:kid?'צובעים כל אות בצבע אחר':'כותבים את השם בשלב 4, והוא מופיע כאן'};
 }
 
@@ -1300,9 +1300,9 @@ function paperHTML(sp,A){
 function coverHTML(sp){
  const t=sp.kid?`הַחוֹבֶרֶת שֶׁל ${sp.kid}`:'הַחוֹבֶרֶת שֶׁלִּי';
  const its=sp.items.slice(0,3);
- const pos=[[8,70,92],[100,70,92],[54,10,92]];
+ const pos=[[4,62,62],[69,62,62],[134,62,62]];
  let s=its.map((it,i)=>figure(it,pos[i][0],pos[i][1],pos[i][2],sp.style,0)).join('');
- s+=[[12,12],[188,14],[14,186],[188,186],[100,186]].map(([x,y],i)=>i%2?P.heart(x,y,6,'pink'):star(x,y,8,'gold')).join('').replace(/fill="\{\w+\}"/g,'fill="#fff"');
+ s+=[[20,30],[100,22],[180,30],[20,160],[100,168],[180,160]].map(([x,y],i)=>i%2?P.heart(x,y,6,'pink'):star(x,y,8,'gold')).join('').replace(/fill="\{\w+\}"/g,'fill="#fff"');
  return `<h2 class="p-title">${t}</h2><p class="p-inst">${sp.count} דפים לצביעה, משחק ויצירה</p><div class="p-art">${svgWrap(`<g fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${s}</g>`,'art')}</div>`+
   `<div class="p-name"><div>שם: <span>&nbsp;</span></div><div>תאריך: <span>&nbsp;</span></div></div><div class="p-foot">צובעים בכיף</div>`;
 }
