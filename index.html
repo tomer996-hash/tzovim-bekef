@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>צובעים בכיף</title>
+<meta name="description" content="דפי צביעה לילדים בגילאי 3 עד 8, מוכנים להדפסה בלחיצה">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="צובעים בכיף">
+<meta property="og:title" content="צובעים בכיף 🖍️">
+<meta property="og:description" content="דפי צביעה לילדים בגילאי 3 עד 8, מוכנים להדפסה בלחיצה">
+<meta property="og:url" content="https://tomer996-hash.github.io/tzovim-bekef/">
+<meta property="og:image" content="https://tomer996-hash.github.io/tzovim-bekef/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--bg:#fff8ec;--card:#ffffff;--ink:#2b2f3a;--soft:#6b6f7b;--sun:#ffc93c;--sun2:#ffa94d;--coral:#ff7a6b;--sky:#5ea8f0;--mint:#7fcf9f;--line:#f1e3c8;--r:18px}
 *{box-sizing:border-box}
@@ -31,7 +42,7 @@ aside{display:flex;flex-direction:column;gap:14px}
 .tile svg{width:100%;height:78px;display:block}
 .tile span{display:block;font-size:14px;line-height:1.2;margin-top:2px}
 .tile[aria-pressed=true]{border-color:var(--coral);background:#fff}
-.heart{position:absolute;top:3px;left:5px;font-size:17px;line-height:1;cursor:pointer;color:#d9c9a8;background:none;border:0;padding:2px}
+.heart{position:absolute;top:3px;left:5px;font-size:18px;line-height:1;cursor:pointer;color:#b9a888;background:none;border:0;padding:2px}
 .heart.on{color:var(--coral)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg.three{grid-template-columns:1fr 1fr 1fr}
@@ -154,7 +165,7 @@ footer{max-width:1180px;margin:10px auto 30px;padding:14px;color:var(--soft);fon
  <div class="paper-wrap"><div class="paper" id="paper"></div></div>
 </section>
 </main>
-<footer>כל הציורים באתר מצוירים במיוחד בשבילנו. הדמויות מהטלוויזיה שייכות לבעלי הזכויות שלהן ומוצגות מהאתרים הרשמיים שלהן. לשימוש המשפחה בלבד, לא להפצה.</footer>
+<footer>כל הציורים באתר מצוירים במיוחד בשבילנו. הדמויות מהטלוויזיה שייכות לבעלי הזכויות שלהן ומוצגות מהאתרים הרשמיים שלהן. האתר לא קשור לבעלי הזכויות של הדמויות האלה. לשימוש אישי בלבד, בלי מטרות רווח.</footer>
 
 <script>
 // shared parts for nicer characters
@@ -784,7 +795,7 @@ function drawCats(){
 function drawGrid(){
  const list=st.cat==='favs'?ITEMS.filter(i=>favs.includes(i.id)):ITEMS.filter(i=>i.c===st.cat);
  if(!list.length){$('grid').innerHTML='<p class="hint" style="grid-column:1/-1">עוד אין כאן ציורים. לוחצים על הלב הקטן בפינה של ציור כדי להוסיף אותו לכאן.</p>';return}
- $('grid').innerHTML=list.map(it=>`<div class="tile" role="button" tabindex="0" data-id="${it.id}" aria-pressed="${st.id==it.id}"><button class="heart${favs.includes(it.id)?' on':''}" data-h="${it.id}" aria-label="לאהובים">❤</button>${svgWrap(compose(it,0,0,'tile',SC,COL))}<span>${strip(it.n)}</span></div>`).join('');
+ $('grid').innerHTML=list.map(it=>`<div class="tile" role="button" tabindex="0" data-id="${it.id}" aria-pressed="${st.id==it.id}"><button class="heart${favs.includes(it.id)?' on':''}" data-h="${it.id}" aria-label="לאהובים" aria-pressed="${favs.includes(it.id)}">${favs.includes(it.id)?'❤':'♡'}</button>${svgWrap(compose(it,0,0,'tile',SC,COL))}<span>${strip(it.n)}</span></div>`).join('');
 }
 const KIND={img:'דף צביעה, תמונה',pdf:'דף צביעה, קובץ PDF',act:'פעילות או יצירה',web:'דף צביעה באתר'};
 function drawTV(){
@@ -793,7 +804,7 @@ function drawTV(){
  if(!c){$('tv').innerHTML='';return}
  const cnt=c.pages.length;
  $('tv').innerHTML=`<p class="hint" style="margin:0 0 6px">${cnt} דפים מהאתר הרשמי של ${c.src}. כל דף נפתח בלשונית חדשה, ומשם מדפיסים.</p>`+(c.note?`<p class="hint" style="margin:0 0 6px">${c.note}</p>`:'')+
- `<div class="tvp">${c.pages.map(([k,t,u])=>`<a href="${encodeURI(decodeURI(u))}" target="_blank" rel="noopener">${k==='img'?`<img loading="lazy" alt="" src="${u}" onerror="this.remove()">`:''}<b>${t}</b><span class="kind">${KIND[k]} ↗</span></a>`).join('')}</div>`;
+ `<div class="tvp">${c.pages.map(([k,t,u])=>`<a href="${encodeURI(decodeURI(u))}" target="_blank" rel="noopener"><b>${t}</b><span class="kind">${KIND[k]} ↗</span></a>`).join('')}</div>`;
 }
 function syncOpts(){
  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===st.L));
